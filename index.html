@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kosan.dev | Portfolio</title>
+  
+  <meta name="theme-color" content="#121212">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="images/screenshot1.png">
+
+  <style>
+    /* ==========================================================================
+       1. RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #121212; /* Deep charcoal background */
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT & NAVIGATION
+       ========================================================================== */
+    header {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto 60px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #00e676; /* Vibrant green logo */
+      font-weight: bold;
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      color: #b3b3b3;
+      font-size: 1.1rem;
+    }
+
+    .projects-section {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      flex-grow: 1;
+    }
+
+    .projects-section h2 {
+      font-size: 1.75rem;
+      margin-bottom: 32px;
+      font-weight: 600;
+    }
+
+    /* The Responsive CSS Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px; /* Slightly wider gap for a clean, professional look */
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       3. PROJECT CARD STYLING & ACCENTS
+       ========================================================================== */
+    .project-card {
+      background-color: #1e1e1e; /* Sleek card dark background */
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+      
+      /* Vibrant green left-border strip accent */
+      border-left: 4px solid #00e676; 
+      
+      /* Invisible borders to match layout math across cards */
+      border-top: 2px solid transparent;
+      border-right: 2px solid transparent;
+      border-bottom: 2px solid transparent;
+      
+      /* Smooth transition property for fluid animations */
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                  box-shadow 0.3s ease, 
+                  border-color 0.3s ease;
+      will-change: transform; /* Optimizes mobile performance during hover */
+    }
+
+    /* Strong Gold Boundary Border for the Creator Organizer Card */
+    .project-card.highlight-card {
+      border-top: 2px solid #ffca28;    
+      border-right: 2px solid #ffca28;  
+      border-bottom: 2px solid #ffca28; 
+    }
+
+    /* Vibrant Purple Boundary Border for the New Short-Form Video Card */
+    .project-card.video-card {
+      border-top: 2px solid #b388ff;    
+      border-right: 2px solid #b388ff;  
+      border-bottom: 2px solid #b388ff; 
+    }
+
+    .project-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .project-card p {
+      color: #b3b3b3;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      flex-grow: 1; /* Aligns all buttons to the bottom cleanly */
+    }
+
+    /* ==========================================================================
+       4. INTERACTIVE EFFECTS (Hover & Buttons)
+       ========================================================================== */
+    /* Generic hover lift */
+    .project-card:hover {
+      transform: translateY(-6px); /* Smoothly lifts the card upwards */
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6), 
+                  0 0 15px rgba(0, 230, 118, 0.15); 
+    }
+
+    /* Subtle custom gold glow on the gold card when hovered */
+    .project-card.highlight-card:hover {
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6), 
+                  0 0 15px rgba(255, 202, 40, 0.2);
+    }
+
+    /* Subtle custom purple glow on the video card when hovered */
+    .project-card.video-card:hover {
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6), 
+                  0 0 15px rgba(179, 136, 255, 0.25);
+    }
+
+    /* Action View Button */
+    .btn-view {
+      display: inline-block;
+      background-color: #00e676;
+      color: #000000;
+      padding: 10px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      
+      /* Handles smooth return to normal state when the mouse leaves */
+      transition: background-color 0.25s ease, 
+                  transform 0.2s ease, 
+                  box-shadow 0.2s ease;
+    }
+
+    /* When a user hovers over the button */
+    .btn-view:hover {
+      background-color: #ffffff;    /* Smoothly shifts to clean white background */
+      transform: scale(1.04);       /* Scales up slightly (4% larger) */
+      box-shadow: 0 4px 12px rgba(0, 230, 118, 0.3); /* Adds a sharp interactive glow */
+      cursor: pointer;
+    }
+
+    /* Active click feel */
+    .btn-view:activate {
+      transform: scale(0.98); /* Sinks slightly when clicked */
+    }
+
+    /* Footer Styling */
+    footer {
+      text-align: center;
+      color: #555555;
+      font-size: 0.85rem;
+      margin-top: 80px;
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">Kosan.dev</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Hello, I'm Kosan</h1>
+      <p>Software Developer & Digital Creator</p>
+    </div>
+
+    <section class="projects-section">
+      <h2>Featured Projects</h2>
+      
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Myanmar Unit Converter</h3>
+          <p>An offline-capable PWA for local and international unit conversions.</p>
+          <a href="#" class="btn-view">View Project</a>
+        </div>
+
+        <div class="project-card">
+          <h3>Content Booklet App</h3>
+          <p>A responsive booklet-style application featuring interactive navigation.</p>
+          <a href="#" class="btn-view">View Project</a>
+        </div>
+
+        <!-- New Project Card for 14 Stations App -->
+<div class="project-card">
+  <h3>14 Stations App</h3>
+  <p>A beautiful, highly optimized visual gallery featuring dynamic 3D gold frames and responsive mobile-first layouts.</p>
+  <a href="https://kosan6585-rosa.github.io/14-stations-app/" class="btn-view" target="_blank" rel="noopener noreferrer">View Project</a>
+</div>
+
+        <div class="project-card class highlight-card">
+          <h3>Creator Content Organizer</h3>
+          <p>A Kanban-style workflow tool optimized for tracking video production and social media ideas.</p>
+          <a href="#" class="btn-view">View Project</a>
+        </div>
+        <div class="project-card video-card">
+  <h3>VLhistory-app</h3>
+  <p>An interactive and engaging application designed to explore and track historical data and visual timelines.</p>
+  <a href="https://kosan6585-rosa.github.io/VLhistory-app/" class="btn-view" target="_blank">View App</a>
+</div>
+<div class="project-card catholic-card">
+  <h3>Catholic Zaanniat La</h3>
+  <p>A comprehensive digital resource for liturgical texts, prayers, and community-focused religious content.</p>
+  <a href="https://catholic-zaanniat-la.netlify.app" class="btn-view" target="_blank">View App</a>
+</div>
+
+<div class="project-card prayer-card">
+  <h3>Zaanniat Prayer</h3>
+  <p>A dedicated prayer utility designed for daily devotions with an easy-to-navigate interface.</p>
+  <a href="https://zaanniat-prayer.netlify.app" class="btn-view" target="_blank">View App</a>
+</div>
+        <div class="project-card video-card">
+          <h3>Short-Form Video Content</h3>
+          <p>Engaging, short-form funny video productions optimized for TikTok, YouTube Shorts, and Facebook Reels.</p>
+          <a href="#" class="btn-view">Watch Videos</a>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Kosan.dev</p>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('Service Worker registered successfully!', reg.scope))
+          .catch((err) => console.log('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+
+</body>
+</html>
