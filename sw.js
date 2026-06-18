@@ -1,41 +1,47 @@
-const CACHE_NAME = 'kosan-dev-v1';
+// 1. Name of the Cache
+const CACHE_NAME = 'myanmar-unit-v1';
+
+// 2. Files to Cache (Offline Assets)
 const ASSETS_TO_CACHE = [
   './',
-  './index.html',
-  './manifest.json'
+    './index.html',
+    './style.css',
+    './script.js',
+    './manifest.webmanifest',
+    './images/icon-192.png',
+    './images/icon-512.png',
+    './images/screenshot1.png',
+    './images/screenshot2.png'
 ];
 
-// Install Event - Cache application shell assets
+// 3. Install Event: Saves files to the browser for offline use
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
-  );
-  self.skipWaiting();
-});
-
-// Activate Event - Clean up any outdated caches
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            return caches.delete(cache);
-          }
+    event.waitUntil(
+        caches.open(CACHE_NAME).then((cache) => {
+            console.log('Caching assets...');
+            return cache.addAll(ASSETS_TO_CACHE);
         })
-      );
-    })
-  );
-  self.clients.claim();
+    );
 });
 
-// Fetch Event - Intercept networks calls to serve static content offline
+// 4. Activate Event: Cleans up old caches if you update the app
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches.keys().then((keys) => {
+            return Promise.all(
+                keys.filter(key => key !== CACHE_NAME)
+                    .map(key => caches.delete(key))
+            );
+        })
+    );
+});
+
+// 5. Fetch Event: Serves the cached files when there is no internet
 self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      return cachedResponse || fetch(event.request);
-    })
-  );
+    event.respondWith(
+        caches.match(event.request).then((response) => {
+            // Return the cached file, or perform a network fetch if not in cache
+            return response || fetch(event.request);
+        })
+    );
 });
